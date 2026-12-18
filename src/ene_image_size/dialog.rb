@@ -3,6 +3,7 @@ module Eneroth
     Sketchup.require "#{PLUGIN_ROOT}/vendor/scale"
     Sketchup.require "#{PLUGIN_ROOT}/object_size"
     Sketchup.require "#{PLUGIN_ROOT}/observers"
+    require "json"
 
     # Dialog for setting size of selected image.
     module Dialog
@@ -86,7 +87,7 @@ module Eneroth
       private_class_method :create_dialog
 
       def self.update_dialog
-        @dialog.execute_script("updateFields('#{@scale}', #{@dpi});")
+        @dialog.execute_script("updateFields(#{@scale.to_s.to_json}, #{@dpi.to_json});")
       end
       private_class_method :update_dialog
 
